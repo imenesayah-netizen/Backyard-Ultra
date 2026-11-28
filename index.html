@@ -39,9 +39,9 @@ input,textarea{font-family:'Inter',system-ui,sans-serif}
 window.onerror=function(m,s,l,c,e){if(/^Script error\.?$/i.test(String(m))||(s&&s.indexOf(location.origin)!==0))return true;var d=document.getElementById("err");if(d){d.style.display="block";d.textContent="Error:\n"+m+"\n"+(e&&e.stack?e.stack:"");}return false;};
 try{
 // ═══ BACKYARD ULTRA · BRIGHTON · 8 MAY 2027 · DATA ═══════════════════════════
-const START = new Date("2026-11-30T00:00:00");
+const START = new Date("2026-11-23T00:00:00");
 const RACE_DATE = new Date("2027-05-08T09:00:00");
-const NWEEKS = 23;
+const NWEEKS = 24;
 const YARD = 6.706;
 const BODY_KG = 61.2;
 
@@ -52,12 +52,12 @@ const GOOD="#a7bf96",WARN="#d9ab62",BAD="#d47a6a";
 const A=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
 
 const PHASES = [
-  {id:1,title:"FOUNDATION",wks:"Wk 1–4",weeks:[1,2,3,4],desc:"Long run 14→16 km · full-intensity strength + HIIT · Christmas deload"},
-  {id:2,title:"BUILD",wks:"Wk 5–8",weeks:[5,6,7,8],desc:"Long run to 20 km · heavier loads · W8 deload"},
-  {id:3,title:"SPEED",wks:"Wk 9–12",weeks:[9,10,11,12],desc:"Biggest 10k-speed block · heaviest strength · half-marathon time trial"},
-  {id:4,title:"ULTRA",wks:"Wk 13–18",weeks:[13,14,15,16,17,18],desc:"Yard sims + back-to-backs · strength to maintenance · Maldives"},
-  {id:5,title:"PEAK",wks:"Wk 19–21",weeks:[19,20,21],desc:"Biggest rehearsal: 6 yards (40 km) in W20"},
-  {id:6,title:"TAPER",wks:"Wk 22–23",weeks:[22,23],desc:"Volume down, sharpness stays · race Saturday"},
+  {id:1,title:"FOUNDATION",wks:"Wk 1–5",weeks:[1,2,3,4,5],desc:"Long run 14→17 km · full-intensity strength + HIIT · Christmas holiday week"},
+  {id:2,title:"BUILD",wks:"Wk 6–9",weeks:[6,7,8,9],desc:"Long run to 20 km · heavier loads · W9 deload"},
+  {id:3,title:"SPEED",wks:"Wk 10–13",weeks:[10,11,12,13],desc:"Biggest 10k-speed block · heaviest strength · half-marathon time trial"},
+  {id:4,title:"ULTRA",wks:"Wk 14–19",weeks:[14,15,16,17,18,19],desc:"Yard sims + back-to-backs · strength to maintenance · Maldives"},
+  {id:5,title:"PEAK",wks:"Wk 20–22",weeks:[20,21,22],desc:"Biggest rehearsal: 6 yards (40 km) in W21"},
+  {id:6,title:"TAPER",wks:"Wk 23–24",weeks:[23,24],desc:"Volume down, sharpness stays · race Saturday"},
 ];
 const phOf=w=>PHASES.find(p=>p.weeks.includes(w)).id;
 
@@ -67,28 +67,29 @@ const WK={
  1:{h:"Week 1 — Foundation",str:"found",hl:32,thu:20,tue:{n:"800m repeats",s:"6×800m",note:"@ {I} · 90s jog",km:8,tm:32},sat:{t:"long",km:14},sun:{t:"z2",km:6,opt:true}},
  2:{h:"Week 2 — Settle In",str:"found",hl:32,thu:20,tue:{n:"Tempo intervals",s:"3×2km",note:"@ {T} · 90s jog",km:9,tm:37},sat:{t:"long",km:15},sun:{t:"z2",km:6,opt:true}},
  3:{h:"Week 3 — Load",str:"found",hl:36,thu:20,tue:{n:"800m repeats",s:"8×800m",note:"@ {I} · 90s jog",km:10,tm:43},sat:{t:"long",km:16},sun:{t:"z2",km:8}},
- 4:{h:"Week 4 — Christmas Deload 🎄",str:"deload",hl:24,thu:20,tue:{n:"Hill sprints",s:"8×60s",note:"Hard uphill (~{R} effort) · jog back down",km:7,tm:24},sat:{t:"long",km:12},sun:{t:"z2",km:5,opt:true}},
- 5:{h:"Week 5 — Build",str:"build",hl:36,thu:20,tue:{n:"1km repeats",s:"5×1km",note:"@ {I} · 2 min jog",km:9,tm:34},sat:{t:"long",km:17},sun:{t:"z2",km:8}},
- 6:{h:"Week 6 — Build",str:"build",hl:40,thu:20,tue:{n:"Tempo",s:"20 min",note:"@ {T} · steady, not a race",km:8,tm:20},sat:{t:"long",km:18,ff:true},sun:{t:"z2",km:8}},
- 7:{h:"Week 7 — Build Peak",str:"build",hl:40,thu:25,tue:{n:"1km repeats",s:"6×1km",note:"@ {I} · 90s jog",km:10,tm:38},sat:{t:"long",km:20},sun:{t:"z2",km:10}},
- 8:{h:"Week 8 — Deload",str:"deload",hl:24,thu:20,tue:{n:"400m repeats",s:"6×400m",note:"@ {R} · 90s jog",km:7,tm:20},sat:{t:"long",km:14},sun:{t:"z2",km:6,opt:true}},
- 9:{h:"Week 9 — Speed Block",str:"heavy",hl:40,thu:25,tue:{n:"1.2km repeats",s:"5×1.2km",note:"@ {I} · 2 min jog",km:10,tm:39},sat:{t:"long",km:21},sun:{t:"z2",km:8}},
- 10:{h:"Week 10 — Speed Block",str:"heavy",hl:40,thu:25,tue:{n:"Cruise tempo",s:"2×15 min",note:"@ {T} · 3 min jog",km:10,tm:33},sat:{t:"long",km:23,ff:true},sun:{t:"z2",km:10}},
- 11:{h:"Week 11 — Speed Peak",str:"heavy",hl:40,thu:25,tue:{n:"Threshold + speed",s:"3×(1.6km + 400m)",note:"1.6km @ {T} → straight into 400m @ {R} · 2 min jog",km:11,tm:37},sat:{t:"long",km:25},sun:{t:"z2",km:8}},
- 12:{h:"Week 12 — Time Trial 🎯",str:"deload",hl:24,thu:20,tue:{n:"Openers",s:"5×400m",note:"@ {R} · full recovery",km:6,tm:15},sat:{t:"tt",km:21.1},sun:{t:"z2",km:5,opt:true}},
- 13:{h:"Week 13 — First Yards",str:"maint",hl:30,thu:30,tue:{n:"Tempo",s:"25 min",note:"@ {T}",km:9,tm:25},sat:{t:"yards",y:4},sun:{t:"z2",km:8}},
- 14:{h:"Week 14 — Ultra Build",str:"maint",hl:30,thu:30,tue:{n:"1km repeats",s:"6×1km",note:"@ {I} · 75s jog",km:10,tm:37},sat:{t:"long",km:28,ff:true},sun:{t:"b2b",y:1}},
- 15:{h:"Week 15 — Five Yards",str:"maint",hl:30,thu:30,tue:{n:"Long tempo",s:"2×3km",note:"@ {T} · 2 min jog",km:10,tm:36},sat:{t:"yards",y:5},sun:{t:"z2",km:8}},
- 16:{h:"Week 16 — Back-to-Back",str:"maint",hl:30,thu:30,tue:{n:"Hill repeats",s:"8×400m uphill",note:"Strong (~{I} effort) · jog down",km:8,tm:36},sat:{t:"long",km:24},sun:{t:"b2b",y:2}},
- 17:{h:"Week 17 — Maldives 🌴",str:"maint",special:true},
- 18:{h:"Week 18 — Re-entry",str:"maint",special:true},
- 19:{h:"Week 19 — Peak Build",str:"maint",hl:30,thu:30,tue:{n:"1km repeats",s:"5×1km",note:"@ {I} · 90s jog",km:9,tm:34},sat:{t:"yards",y:4},sun:{t:"b2b",y:2}},
- 20:{h:"Week 20 — PEAK SIM 🔥",str:"maint",hl:24,thu:20,tue:{n:"Tempo",s:"20 min",note:"@ {T}",km:8,tm:20},sat:{t:"yards",y:6,peak:true},sun:{t:"walk"}},
- 21:{h:"Week 21 — Absorb",str:"maint",hl:24,thu:25,tue:{n:"800m repeats",s:"6×800m",note:"@ {I} · 90s jog",km:9,tm:32},sat:{t:"long",km:21},sun:{t:"z2",km:10}},
- 22:{h:"Week 22 — Taper",str:"taper",hl:20,thu:20,tue:{n:"Tempo intervals",s:"4×1km",note:"@ {T} · 90s jog",km:7,tm:28},sat:{t:"long",km:13},sun:{t:"z2",km:6}},
- 23:{h:"Race Week 🏁",str:"taper",special:true},
+ 4:{h:"Week 4 — Load",str:"found",hl:36,thu:20,tue:{n:"1km repeats",s:"5×1km",note:"@ {I} · 2 min jog",km:9,tm:34},sat:{t:"long",km:17},sun:{t:"z2",km:8}},
+ 5:{h:"Week 5 — Christmas Holiday 🎄",str:"maint",special:true},
+ 6:{h:"Week 6 — Build",str:"build",hl:36,thu:20,tue:{n:"1km repeats",s:"5×1km",note:"@ {I} · 2 min jog",km:9,tm:34},sat:{t:"long",km:17},sun:{t:"z2",km:8}},
+ 7:{h:"Week 7 — Build",str:"build",hl:40,thu:20,tue:{n:"Tempo",s:"20 min",note:"@ {T} · steady, not a race",km:8,tm:20},sat:{t:"long",km:18,ff:true},sun:{t:"z2",km:8}},
+ 8:{h:"Week 8 — Build Peak",str:"build",hl:40,thu:25,tue:{n:"1km repeats",s:"6×1km",note:"@ {I} · 90s jog",km:10,tm:38},sat:{t:"long",km:20},sun:{t:"z2",km:10}},
+ 9:{h:"Week 9 — Deload",str:"deload",hl:24,thu:20,tue:{n:"400m repeats",s:"6×400m",note:"@ {R} · 90s jog",km:7,tm:20},sat:{t:"long",km:14},sun:{t:"z2",km:6,opt:true}},
+ 10:{h:"Week 10 — Speed Block",str:"heavy",hl:40,thu:25,tue:{n:"1.2km repeats",s:"5×1.2km",note:"@ {I} · 2 min jog",km:10,tm:39},sat:{t:"long",km:21},sun:{t:"z2",km:8}},
+ 11:{h:"Week 11 — Speed Block",str:"heavy",hl:40,thu:25,tue:{n:"Cruise tempo",s:"2×15 min",note:"@ {T} · 3 min jog",km:10,tm:33},sat:{t:"long",km:23,ff:true},sun:{t:"z2",km:10}},
+ 12:{h:"Week 12 — Speed Peak",str:"heavy",hl:40,thu:25,tue:{n:"Threshold + speed",s:"3×(1.6km + 400m)",note:"1.6km @ {T} → straight into 400m @ {R} · 2 min jog",km:11,tm:37},sat:{t:"long",km:25},sun:{t:"z2",km:8}},
+ 13:{h:"Week 13 — Time Trial 🎯",str:"deload",hl:24,thu:20,tue:{n:"Openers",s:"5×400m",note:"@ {R} · full recovery",km:6,tm:15},sat:{t:"tt",km:21.1},sun:{t:"z2",km:5,opt:true}},
+ 14:{h:"Week 14 — First Yards",str:"maint",hl:30,thu:30,tue:{n:"Tempo",s:"25 min",note:"@ {T}",km:9,tm:25},sat:{t:"yards",y:4},sun:{t:"z2",km:8}},
+ 15:{h:"Week 15 — Ultra Build",str:"maint",hl:30,thu:30,tue:{n:"1km repeats",s:"6×1km",note:"@ {I} · 75s jog",km:10,tm:37},sat:{t:"long",km:28,ff:true},sun:{t:"b2b",y:1}},
+ 16:{h:"Week 16 — Five Yards",str:"maint",hl:30,thu:30,tue:{n:"Long tempo",s:"2×3km",note:"@ {T} · 2 min jog",km:10,tm:36},sat:{t:"yards",y:5},sun:{t:"z2",km:8}},
+ 17:{h:"Week 17 — Back-to-Back",str:"maint",hl:30,thu:30,tue:{n:"Hill repeats",s:"8×400m uphill",note:"Strong (~{I} effort) · jog down",km:8,tm:36},sat:{t:"long",km:24},sun:{t:"b2b",y:2}},
+ 18:{h:"Week 18 — Maldives 🌴",str:"maint",special:true},
+ 19:{h:"Week 19 — Re-entry",str:"maint",special:true},
+ 20:{h:"Week 20 — Peak Build",str:"maint",hl:30,thu:30,tue:{n:"1km repeats",s:"5×1km",note:"@ {I} · 90s jog",km:9,tm:34},sat:{t:"yards",y:4},sun:{t:"b2b",y:2}},
+ 21:{h:"Week 21 — PEAK SIM 🔥",str:"maint",hl:24,thu:20,tue:{n:"Tempo",s:"20 min",note:"@ {T}",km:8,tm:20},sat:{t:"yards",y:6,peak:true},sun:{t:"walk"}},
+ 22:{h:"Week 22 — Absorb",str:"maint",hl:24,thu:25,tue:{n:"800m repeats",s:"6×800m",note:"@ {I} · 90s jog",km:9,tm:32},sat:{t:"long",km:21},sun:{t:"z2",km:10}},
+ 23:{h:"Week 23 — Taper",str:"taper",hl:20,thu:20,tue:{n:"Tempo intervals",s:"4×1km",note:"@ {T} · 90s jog",km:7,tm:28},sat:{t:"long",km:13},sun:{t:"z2",km:6}},
+ 24:{h:"Race Week 🏁",str:"taper",special:true},
 };
-const wNote=w=>({h:WK[w].h,rpe:w===23?"Fresh":w===17?"Light":RPE[WK[w].str]});
+const wNote=w=>({h:WK[w].h,rpe:w===24?"Fresh":(w===18||w===5)?"Light":RPE[WK[w].str]});
 
 // ── macros by day type (61.2 kg · protein anchored · carbs are the lever) ──
 // Energy model: ~2,150 kcal/day baseline (BMR 1,524 + office job + ~10k steps + digestion)
@@ -126,7 +127,7 @@ function ps(s){ const m=String(s||"").trim().match(/^(\d+):(\d{1,2})(?::(\d{1,2}
 
 // ── session builders ──
 const ex=(id,ic,n,s,note,load)=>({id,ic,n,s,note:note||"",load:!!load});
-const carbsH=w=>w<=6?"30–40g/h":w<=12?"45g/h":"60–75g/h";
+const carbsH=w=>w<=7?"30–40g/h":w<=13?"45g/h":"60–75g/h";
 
 
 
@@ -258,20 +259,28 @@ function hotelCircuit(){ return {tag:"hybrid",dur:"35 min",int:70,mac:"hard",nam
 function getDays(w){
   let d;
   const k=WK[w];
-  if(w===17){ d=[
+  if(w===5){ d=[
+      {tag:"run",dur:"50 min",int:55,mac:"sun",name:"Easy + Strides",title:"Easy Run + Strides — before the holidays",km:8,kcal:440,secs:[{lbl:"Run",exs:[ex("x0","🏃","Easy run","8 km","@ {E}"),ex("x0b","💨","Strides","6×20s","Relaxed fast · full recovery")]}]},
+      {...strA("maint",5),title:"Strength A — Short Version"},
+      {...REST,title:"Christmas Eve 🎄",restNote:"Holiday — enjoy it. A walk counts."},
+      {tag:"run",dur:"30–45 min",int:40,mac:"sun",optional:true,name:"Easy Run",title:"Easy Run — Optional",km:6,kcal:330,tip:"Only if you feel like it",secs:[{lbl:"Run",exs:[ex("x1","🏃","Easy run","30–45 min","@ {E} · or a long walk")]}]},
+      {tag:"run",dur:"60–75 min",int:50,mac:"sun",optional:true,name:"Long-ish Run",title:"Long Easy Run — Optional",km:12,kcal:660,tip:"Easy pace · Boxing Day legs",secs:[{lbl:"Run",exs:[ex("x2","🏃","Easy run","10–12 km","@ {E}")]}]},
+      {tag:"run",dur:"20 min",int:30,mac:"rest",optional:true,name:"Bodyweight",title:"Bodyweight Circuit — Optional",km:0,kcal:150,secs:[{lbl:"3 rounds · no kit",fin:true,rounds:"3 rounds",cs:[{n:"Squats",v:"20"},{n:"Push-ups",v:"12"},{n:"Reverse lunges",v:"12/leg"},{n:"Glute bridge",v:"15"},{n:"Plank",v:"40s"}]}]},
+      {...REST,title:"Holiday Rest",restNote:"Back to normal training on Monday 28 Dec."}]; }
+  else if(w===18){ d=[
       {tag:"run",dur:"50 min",int:60,mac:"hard",name:"Easy + Strides",title:"Easy Run + Strides — before you fly",km:8,kcal:440,secs:[{lbl:"Run",exs:[ex("v0","🏃","Easy run","8 km","@ {E}"),ex("v1","💨","Strides","6×20s","Relaxed fast")]}]},
-      strA("maint",17),
+      strA("maint",18),
       {...REST,title:"Travel day ✈️",restNote:"Hydrate on the flight · walk the airport · sleep when you can"},
       hotelCircuit(),
       {tag:"run",dur:"45–60 min",int:50,mac:"sun",name:"Easy Run",title:"Easy Run — early, before the heat",km:8,kcal:440,tip:"Electrolytes — it's hot and humid",secs:[{lbl:"Run",exs:[ex("v2","🏃","Easy run / treadmill","45–60 min","@ {E} · slower in the heat is correct")]}]},
       {tag:"run",dur:"30 min",int:30,mac:"rest",optional:true,name:"Swim / Mobility",title:"Swim or Mobility — Optional",km:0,kcal:180,secs:[{lbl:"Move",exs:[ex("v3","🏊","Swim, snorkel or mobility","30 min","Holiday — enjoy it")]}]}, {...REST}]; }
-  else if(w===18){ d=[
+  else if(w===19){ d=[
       {tag:"run",dur:"30 min",int:40,mac:"sun",optional:true,name:"Easy Run",title:"Easy Run — Optional",km:5,kcal:275,secs:[{lbl:"Run",exs:[ex("v4","🏃","Easy run / treadmill","30 min","@ {E}")]}]},
       hotelCircuit(),
       {...REST,title:"Travel day ✈️",restNote:"Home tonight · hydrate · normal meals"},
-      strB("maint",20,18), satRun(18,{t:"long",km:18}), sunRun(18,{t:"z2",km:8}), {...REST}]; }
-  else if(w===23){ const g=+(DATA.goal||6);
-    d=[ {...strA("taper",23),title:"Strength A — Taper Touch",dur:"25 min"},
+      strB("maint",20,19), satRun(19,{t:"long",km:18}), sunRun(19,{t:"z2",km:8}), {...REST}]; }
+  else if(w===24){ const g=+(DATA.goal||6);
+    d=[ {...strA("taper",24),title:"Strength A — Taper Touch",dur:"25 min"},
       {tag:"run",dur:"35 min",int:55,mac:"hard",name:"Openers",title:"Openers — 4×400m",km:6,kcal:330,secs:[
         {lbl:"Warm-Up",exs:[ex("o0","🏃","Easy jog","10 min","@ {E}"),ex("o1","💨","Strides","3×80m")]},
         {lbl:"Openers",exs:[ex("o2","🎯","400m repeats","4×400m","@ {R} · 2 min walk · crisp, not hard")]},
@@ -496,7 +505,7 @@ function fuel(){
   h+=`</div>`;
   if(S.fuel==="days"){
     const avg=w=>r50(getDays(w).reduce((s,d)=>{const m=macFor(d);return s+(m?m.k:(d.rest?MAC.rest.k:MAC.str.k));},0)/7);
-    h+=box(`Set at roughly <b style="color:${C.text}">maintenance</b>: a ~2,150 kcal baseline (BMR 1,524 + office day + ~10k steps) plus what each session burns. Weekly average ≈ <b style="color:${C.text}">${avg(1).toLocaleString("en-GB")} kcal/day</b> in Wk 1, ≈ ${avg(20).toLocaleString("en-GB")} in the peak week.`);
+    h+=box(`Set at roughly <b style="color:${C.text}">maintenance</b>: a ~2,150 kcal baseline (BMR 1,524 + office day + ~10k steps) plus what each session burns. Weekly average ≈ <b style="color:${C.text}">${avg(1).toLocaleString("en-GB")} kcal/day</b> in Wk 1, ≈ ${avg(21).toLocaleString("en-GB")} in the peak week.`);
     h+=SH("Targets by day type",C.orange);
     const card=(m,sub)=>`<div style="background:${C.card};border-radius:9px;padding:10px 12px;margin-bottom:6px">
       <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12.5px;color:${C.text};font-weight:600">${m.l}</span><span style="font-family:${F.disp};font-size:17px;color:${C.orange}">~${m.k.toLocaleString("en-GB")}</span></div>
@@ -521,9 +530,9 @@ function fuel(){
   } else if(S.fuel==="long"){
     h+=box(`Your gut is trainable. Log every long run and yard sim in the session's fuel log — by May you want <b style="color:${C.text}">60–75g carbs/hour</b> to feel boring.`,C.lime);
     h+=SH("Carbs per hour — progression");
-    [["Wk 1–6","30–40g/h from 45–60 min"],["Wk 7–12","45g/h"],["Wk 13+","60–75g/h · mix gels + real food"]].forEach(([k,v])=>h+=row(k,v,C.orange));
+    [["Wk 1–7","30–40g/h from 45–60 min"],["Wk 8–13","45g/h"],["Wk 14+","60–75g/h · mix gels + real food"]].forEach(([k,v])=>h+=row(k,v,C.orange));
     h+=SH("Every long run");
-    [["Fluids","400–800 ml/h (more in heat)"],["Sodium","300–600 mg/h"],["Real food","Practise from Wk 13: salted potatoes, wraps, rice balls"],["Rule","Race only with what you've trained with"]].forEach(([k,v])=>h+=row(k,v,C.orange));
+    [["Fluids","400–800 ml/h (more in heat)"],["Sodium","300–600 mg/h"],["Real food","Practise from Wk 14: salted potatoes, wraps, rice balls"],["Rule","Race only with what you've trained with"]].forEach(([k,v])=>h+=row(k,v,C.orange));
   } else if(S.fuel==="race"){
     h+=SH("Race week");
     [["Mon–Wed","Normal eating · hydrate · nothing new"],["Thu–Fri","Carb-load 8–10 g/kg (~500–600g/day) · low fibre Friday"],["Scale up?","Expected — glycogen holds water. Fuel, not fat."],["Race morning","Breakfast 3h before · 80–100g carbs · same as your sims"]].forEach(([k,v])=>h+=row(k,v,C.lime));
@@ -545,7 +554,7 @@ function run(){
   let h=`<div class="fade"><div style="font-family:${F.disp};font-size:28px;letter-spacing:.03em;color:${C.text}">RUN <span style="color:${C.blue}">PACES</span></div>
     <div style="font-family:${F.mono};font-size:10px;color:${C.muted};margin-bottom:14px">Every session's paces update from your 10k time</div>
     <div style="background:${C.card};border:1px solid ${A(C.blue,.3)};border-radius:11px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <div><div style="${lblS}">Current 10k</div><div style="font-size:11px;color:${C.muted};margin-top:2px">Re-set after the Wk 12 time trial</div></div>
+      <div><div style="${lblS}">Current 10k</div><div style="font-size:11px;color:${C.muted};margin-top:2px">Re-set after the Wk 13 time trial</div></div>
       <input type="text" inputmode="numeric" data-tenk="1" value="${e(mmss(tenk()))}" style="${inpS};width:84px;font-size:16px;font-family:${F.disp};color:${C.blue};border-color:${A(C.blue,.4)}"/></div>`;
   h+=`<div style="margin-top:12px">`;
   [["E","Easy / Z2","Most of your running · long runs",C.green],["Y","Yard pace","48–52 min per 6.7 km · walk hills",C.lime],["HM","Half marathon","Time trial · fast finishes",C.blue],["T","Threshold","Tempo · cruise intervals",C.orange],["I","Intervals","800m–1.2km repeats",C.red],["R","Reps","400m · hills · openers",C.purple]].forEach(([k,n,d,c])=>{
@@ -572,7 +581,7 @@ function run(){
     logs+=`<div data-act="jump" data-w="${w}" data-d="${i}" style="display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:${C.card};border-radius:8px;margin-bottom:5px;cursor:pointer">
       <span style="font-family:${F.mono};font-size:11px;color:${C.lime}">Wk${w} ${d.num}</span><span style="font-size:11.5px;color:${C.text}">${laps.length} yards · ${(laps.length*YARD).toFixed(1)} km</span>
       <span style="font-family:${F.mono};font-size:10.5px;color:${C.muted}">avg ${mmss(avg)} · min rest ${mmss(Math.max(0,mb))}</span></div>`; });
-  h+=`<div style="${lblS};margin:18px 0 6px">Yard log</div>${logs||`<div style="font-size:11.5px;color:${C.muted}">Your yard sims will show here — first one is Wk 13.</div>`}`;
+  h+=`<div style="${lblS};margin:18px 0 6px">Yard log</div>${logs||`<div style="font-size:11.5px;color:${C.muted}">Your yard sims will show here — first one is Wk 14.</div>`}`;
   return h+`</div>`;
 }
 
