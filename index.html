@@ -283,11 +283,15 @@ function getDays(w){
   }
   else if(w===5){ const DBL="Double day";
     d=[
-      {...strA("found",5),mac:"hard",title:"Strength A — Mon AM",tip:DBL+": Strength A morning → tempo run evening · eat a carb + protein meal between · day total ~2,750 kcal"},
+      {...strA("found",5),mac:"hard",title:"Strength A — Mon AM · light",tip:DBL+": Strength A morning (2 sets, skip the finisher) → tempo run evening · carb + protein meal between · day total ~2,750–2,900 kcal"},
       {...tueRun({n:"Tempo intervals",s:"3×2km",note:"@ {T} · 90s jog",km:10,tm:37}),title:"Tempo Intervals — 3×2km · Mon PM",tip:DBL+" (2nd session) · day total ~2,750 kcal · legs heavy from Sunday? Swap with Wednesday's long run"},
-      {...hiit(5,30),title:"HIIT — Tue · single session",tip:"Single session today — keep legs fresh for tomorrow's long run · ~2,600 kcal"},
-      {...satRun(5,{t:"long",km:14}),title:"Long Run — 14 km · Wed AM",tip:"Easy · heart rate under ~150 · 3 dates (5 / 10 km) with sips of water · recovery meal before the PM session · day total ~3,100 kcal"},
-      {...strB("found",0,5),title:"Strength B — Wed PM · light",tip:DBL+" (2nd session) · day total ~3,100 kcal (long run target + ~200) · upper only, 2 sets per lift, stop 2–3 reps short · skip the Z2 flush"},
+      {...strB("found",0,5),title:"Strength B — Tue AM · upper",tip:"Double day: upper first → Erg & Core EMOM straight after · skip the Z2 flush · ~2,600 kcal · carb-focused dinner for Wednesday"},
+      {tag:"hybrid",muscles:"Engine · Upper back · Shoulders · Posterior chain · Core",dur:"25 min",int:80,mac:"hard",name:"Erg & Core EMOM",title:"HIIT — Erg & Core EMOM · Tue after upper",km:0,kcal:200,
+        tip:"Legs stay fresh for Wednesday's long run · no jumps, no sled · aim for 20–30s rest each minute",secs:[
+        {lbl:"Warm-Up · 2 min",exs:[ex("e0","🚣","Row easy","2 min","Straight from the upper session")]},
+        {lbl:"EMOM 16 min · 4 rounds",fin:true,rounds:"4 rounds",cs:[{n:"Min 1: SkiErg",v:"8–10 cal"},{n:"Min 2: KB swing @ 12–16kg",v:"15"},{n:"Min 3: Row",v:"8–10 cal"},{n:"Min 4: Plank shoulder taps",v:"30–40s"}]},
+        {lbl:"Cool-Down",exs:[ex("e1","🚶","Easy bike / walk + hip & chest stretch","3 min","Less than 15s rest a minute? Drop 2 cal")]}]},
+      {...satRun(5,{t:"long",km:13}),title:"Long Run — 12–14 km · Wed",tip:"Easy · heart rate under ~150 · 6:30–6:50/km · 2–3 dates (5 / 10 km) with sips of water · recovery under 50% or heavy legs? Easy 8 km instead · ~2,900 kcal"},
       {tag:"run",dur:"30–45 min",int:40,mac:"sun",optional:true,name:"Easy Run",title:"Easy Run — Holiday · Optional",km:6,kcal:6*RUN_K,tip:"Only if you feel like it · 2,150 + ~55 kcal per km",secs:[{lbl:"Run",exs:[ex("x1","🏃","Easy run","30–45 min","@ {E} · or a long walk")]}]},
       {tag:"run",dur:"30–45 min",int:40,mac:"sun",optional:true,name:"Easy Run",title:"Easy Run — Holiday · Optional",km:6,kcal:6*RUN_K,tip:"Only if you feel like it",secs:[{lbl:"Run",exs:[ex("x2","🏃","Easy run","30–45 min","@ {E} · or a long walk")]}]},
       {tag:"run",dur:"20 min",int:30,mac:"rest",optional:true,name:"Bodyweight",title:"Bodyweight Circuit — Optional",km:0,kcal:150,secs:[{lbl:"3 rounds · no kit",fin:true,rounds:"3 rounds",cs:[{n:"Squats",v:"20"},{n:"Push-ups",v:"12"},{n:"Reverse lunges",v:"12/leg"},{n:"Glute bridge",v:"15"},{n:"Plank",v:"40s"}]}]},
