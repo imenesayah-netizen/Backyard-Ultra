@@ -149,9 +149,9 @@ const SETS={ // main / accessory sets by level
  taper:{m:"2×5", h:"2×5", a:null, rest:"2 min",rpe:"Light · stay sharp"}};
 const LOWER={
  1:{sq:["Back squat","Full depth · brace hard"],hg:["Romanian deadlift","Hinge, soft knees, bar close"],sl:[["Bulgarian split squat","DBs · front knee over toes"],["Reverse lunge (DB)","Long step back · knee kisses floor"]]},
- 2:{sq:["Front squat","Elbows high · upright torso"],hg:["Trap-bar deadlift","Push the floor away"],sl:[["Step-up (high box)","Drive through the heel · no push-off"],["Walking lunge (DB)","Long steps · steady"]]},
+ 2:{sq:["Heel-elevated back squat","Quad focus · plates under heels · upright torso"],hg:["Trap-bar deadlift","Push the floor away"],sl:[["Step-up (high box)","Drive through the heel · no push-off"],["Walking lunge (DB)","Long steps · steady"]]},
  3:{sq:["Back squat — heavy","Full rest between sets"],hg:["Conventional deadlift","Wedge in · bar over mid-foot"],sl:[["Barbell reverse lunge","Heavy · controlled"],["Rear-foot elevated split squat","Barbell or heavy DBs"]]},
- 4:{sq:["Front squat","Heavy, low volume"],hg:["Trap-bar deadlift","Heavy, low volume"],sl:[["Front-foot elevated split squat","Deep · slow"],["Lateral step-up","Glute med · hip stability"]]},
+ 4:{sq:["Hack squat (or leg press)","Heavy, low volume · no load on the shoulders"],hg:["Trap-bar deadlift","Heavy, low volume"],sl:[["Front-foot elevated split squat","Deep · slow"],["Lateral step-up","Glute med · hip stability"]]},
  5:{sq:["Back squat","Familiar · crisp"],hg:["Romanian deadlift","Smooth"],sl:[["Bulgarian split squat","Light"],["Step-up","Light"]]}};
 const UPPER={
  1:{pu:["Pull-ups (weighted or assisted)","Full hang → chin over"],pr:["Incline DB press","Shoulder blades pinned"],rw:["Chest-supported row","Pause at the top"],oh:["Half-kneeling landmine press","Ribs down"]},
@@ -163,6 +163,12 @@ const GMED=[["Banded lateral walk + monster walk","2×15m each"],["Side-lying hi
 const CALF=[["Single-leg calf raise","Straight knee · slow lowering"],["Seated soleus raise","Bent knee · pause at the top"]];
 const COREA=[["Copenhagen plank","3×20s/side"],["Side plank + reach","3×30s/side"],["Pallof press","3×10/side"]];
 const COREB=[["Dead bug","3×10/side"],["Hollow body hold","3×30s"],["Hanging knee raise","3×12"]];
+const COREA2=[[["Cable crunch","3×12","Round the spine · exhale hard"],["Hanging knee → leg raise","3×10","Slow · no swing · straighten legs as you progress"],["Side plank + hip dips","3×12/side","Obliques"]],
+  [["Weighted decline sit-up","3×10","Plate on chest · slow lowering"],["Hanging leg raise","3×8","Control the way down"],["Suitcase carry","3×30m/side","Heavy KB · stay tall"]]];
+const COREB2=[[["Weighted decline sit-up","3×12","Slow lowering"],["Pallof press","3×10/side","Anti-rotation"],["Side plank + reach","3×30s/side"]],
+  [["Cable crunch","3×12","Round the spine"],["Hollow body hold","3×30s"],["Copenhagen plank","3×20s/side","Adductors + obliques"]]];
+function coreBlock(list,w,lv,id){ const c=FORT(list,w), d=lv==="deload";
+  return {lbl:"Core · 10 min · circuit · 30s between",exs:c.map((x,i)=>ex(id+i,"🧱",x[0],d?x[1].replace(/^3×/,"2×"):x[1],x[2]||"Abs definition: load + volume"))}; }
 const POSTB=[["Hip thrust","1s squeeze at lockout",1],["Nordic curl (eccentric)","Lower as slowly as you can",0],["Single-leg glute bridge","Drive through the heel",1],["Back extension","Hold 2s at the top",0]];
 const ARMS=[[["Hammer curl","Neutral grip · no swing"],["Rope triceps pushdown","Elbows pinned"]],
             [["Lateral raise","Lead with elbows · light"],["Face pull","Pull to the eyes · rear delts"]],
@@ -178,10 +184,12 @@ function strA(lv,w){ const s=SETS[lv], dl=lv==="deload"||lv==="taper", L=LOWER[P
    {lbl:"Block 1 · main lift · rest "+s.rest,exs:[...(lv==="heavy"?[ex("a1p","⚡","Box jump","4×3","Explosive · step down · do these first")]:[]),ex("a2","🏋️",L.sq[0],s.m,s.rpe+" · "+L.sq[1],1)]},
    {lbl:"Block 2 · main lift · rest "+s.rest,exs:[ex("a3","🏋️",L.hg[0],s.h,L.hg[1],1)]}];
   if(s.a) secs.push({lbl:"Block 3 · superset · 60s rest",exs:[ex("a4","🦵",sl[0],s.a.replace(/(\d+)$/,"$1/leg"),sl[1],1),ex("a5","🦶",calf[0],s.a,calf[1],1)]});
-  secs.push({lbl:"Block 4 · superset · 45s rest",exs:[ex("a6","🦶","Tibialis raise","2×20","Shin insurance for the mileage"),...(dl?[]:[ex("a7","🧱",core[0],core[1])])]});
+  const newCore=w>=6&&lv!=="taper";
+  secs.push({lbl:newCore?"Block 4 · shins":"Block 4 · superset · 45s rest",exs:[ex("a6","🦶","Tibialis raise","2×20","Shin insurance for the mileage"),...(dl||newCore?[]:[ex("a7","🧱",core[0],core[1])])]});
+  if(newCore) secs.push(coreBlock(COREA2,w,lv,"ac"));
   if(lv==="found"||lv==="build") secs.push({lbl:FORT(FINA,w).t,fin:true,rounds:"3 rounds",cs:FORT(FINA,w).cs});
   return {tag:"lower",muscles:"Quads · Glutes · Glute med · Hamstrings · Adductors · Calves · Shins · Core",
-    dur:{found:"50 min",build:"50 min",heavy:"55 min",maint:"45 min",deload:"40 min",taper:"25 min"}[lv],
+    dur:(w>=6&&lv!=="taper"?{found:"55 min",build:"55 min",heavy:"60 min",maint:"50 min",deload:"45 min"}:{found:"50 min",build:"50 min",heavy:"55 min",maint:"45 min",deload:"40 min",taper:"25 min"})[lv],
     int:dl?55:lv==="heavy"?90:82,mac:"str",tip:"Meal with carbs + protein 2–3h before · 30–40g protein + carbs within 2h after",name:"Strength A",title:"Strength A — Lower",secs,km:0,kcal:dl?170:250};
 }
 function strB(lv,z2,w){ const s=SETS[lv], dl=lv==="deload"||lv==="taper", U=UPPER[PH(w)], po=FORT(POSTB,w), core=FORT(COREB,w), ar=FORT(ARMS,w);
@@ -189,11 +197,13 @@ function strB(lv,z2,w){ const s=SETS[lv], dl=lv==="deload"||lv==="taper", U=UPPE
    {lbl:"Warm-Up · 6 min",exs:[ex("b0","🎯","Band pull-aparts + scap pull-ups","2×15 / 2×8","Rear delts + shoulder health")]},
    {lbl:"Block 1 · superset pull + push · rest "+s.rest,exs:[ex("b1","💪",U.pu[0],s.m,s.rpe+" · "+U.pu[1],1),ex("b2","💪",U.pr[0],s.m,U.pr[1],1)]},
    {lbl:"Block 2 · superset row + overhead · rest "+s.rest,exs:[ex("b3","💪",U.rw[0],s.h,U.rw[1],1),...(lv==="taper"?[]:[ex("b4","💪",U.oh[0],s.h,U.oh[1],1)])]}];
-  if(s.a) secs.push({lbl:"Block 3 · superset · 60s rest",exs:[ex("b5","🍑",po[0],s.a,po[1],!!po[2]),...(dl?[]:[ex("b6","🧱",core[0],core[1])])]});
+  const newCore=w>=6&&lv!=="taper";
+  if(s.a) secs.push({lbl:newCore?"Block 3 · posterior · 60s rest":"Block 3 · superset · 60s rest",exs:[ex("b5","🍑",po[0],s.a,po[1],!!po[2]),...(dl||newCore?[]:[ex("b6","🧱",core[0],core[1])])]});
   if(s.a&&lv!=="deload") secs.push({lbl:"Block 4 · superset · 45s rest",exs:ar.map((x,i)=>ex("b7"+i,"💪",x[0],s.a,x[1],1))});
+  if(newCore) secs.push(coreBlock(COREB2,w,lv,"bc"));
   secs.push({lbl:"Optional · Z2 flush",exs:[ex("b10","🏃","Easy run","10–15 min","@ {E} · skip if short on time")]});
   return {tag:"upper",muscles:"Lats · Upper back · Chest · Shoulders · Rear delts · Arms · Glutes / hamstrings · Core",
-    dur:{found:"50 min",build:"50 min",heavy:"55 min",maint:"45 min",deload:"40 min",taper:"30 min"}[lv],
+    dur:(w>=6&&lv!=="taper"?{found:"55 min",build:"55 min",heavy:"60 min",maint:"50 min",deload:"45 min"}:{found:"50 min",build:"50 min",heavy:"55 min",maint:"45 min",deload:"40 min",taper:"30 min"})[lv],
     int:dl?55:80,mac:"str",tip:"Meal with carbs + protein 2–3h before · 30–40g protein + carbs within 2h after",name:"Strength B",title:"Strength B — Upper + Posterior",secs,km:0,kcal:dl?160:230};
 }
 function tueRun(t){ return {tag:"run",dur:Math.min(60,(t.tm||35)+17)+" min",int:86,mac:"hard",tip:"Early session? 20–30g fast carbs before (banana / rice cakes + honey)",
